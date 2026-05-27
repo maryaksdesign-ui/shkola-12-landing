@@ -1,0 +1,179 @@
+/*
+  Design tokens exported from Figma frame:
+  https://www.figma.com/design/sZQoIpm7quJRW4oWsIXoqS/Untitled?node-id=11-140
+*/
+
+:root {
+  /* Brand / Accent */
+  --accent-primary: #44eb9c;
+  --accent-secondary: #861be3;
+  --accent-gradient: linear-gradient(231.40219341592856deg, #44eb99 6.1989%, #861be3 130.5%);
+
+  /* Main */
+  --main-white: #ffffff;
+  --main-black: #121212;
+  --main-border: #aebbca;
+  --main-background-light-gray: #c6cfda;
+  --main-background-light-green: #ebf4ef;
+
+  /* Text */
+  --text-standard: #121212;
+  --text-secondary: #516077;
+
+  /* Typography families */
+  --font-family-base: "SB Sans Display", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  /* Typography scale (from Figma) */
+  --title-t1-size: 56px;
+  --title-t1-line-height: 1.2;
+  --title-t1-letter-spacing: 0px;
+
+  --title-t2-size: 48px;
+  --title-t2-line-height: 1.2;
+  --title-t2-letter-spacing: 0px;
+
+  --title-t3-size: 24px;
+  --title-t3-line-height: 1.1;
+  --title-t3-letter-spacing: 0px;
+
+  --paragraph-p1-size: 16px;
+  --paragraph-p1-line-height: 1.35;
+  --paragraph-p1-letter-spacing: 0px;
+
+  /* Radii (from components in frame) */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-pill: 999px;
+
+  /* Spacing (from components in frame) */
+  --space-8: 8px;
+  --space-9: 9px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-28: 28px;
+  --space-29: 29px;
+}
+
+/* ---------------- Typography styles (Figma Styles) ---------------- */
+
+.title-t1 {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--title-t1-size);
+  line-height: var(--title-t1-line-height);
+  letter-spacing: var(--title-t1-letter-spacing);
+  color: var(--text-standard);
+  text-transform: uppercase;
+}
+
+.title-t2 {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--title-t2-size);
+  line-height: var(--title-t2-line-height);
+  letter-spacing: var(--title-t2-letter-spacing);
+  color: var(--text-standard);
+  text-transform: uppercase;
+}
+
+.title-t3 {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--title-t3-size);
+  line-height: var(--title-t3-line-height);
+  letter-spacing: var(--title-t3-letter-spacing);
+  color: var(--text-standard);
+  text-transform: uppercase;
+}
+
+.paragraph-p1 {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--paragraph-p1-size);
+  line-height: var(--paragraph-p1-line-height);
+  letter-spacing: var(--paragraph-p1-letter-spacing);
+  color: var(--text-secondary);
+}
+
+/* ---------------- Component styles (from components in frame) ---------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--paragraph-p1-size);
+  line-height: var(--paragraph-p1-line-height);
+  letter-spacing: var(--paragraph-p1-letter-spacing);
+  white-space: nowrap;
+  border-radius: var(--radius-8);
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn--primary {
+  background: var(--accent-primary);
+  color: var(--text-standard);
+  border: 0;
+}
+
+.btn--stroke {
+  background: transparent;
+  color: var(--text-standard);
+  border: 1px solid var(--main-border);
+}
+
+.btn--m {
+  height: 40px;
+  padding: var(--space-8) var(--space-28);
+}
+
+.btn--l {
+  height: 50px;
+  padding: var(--space-14) 12px;
+  border-radius: var(--radius-12);
+  min-width: 195px;
+}
+
+/* Header layout primitives (frame's Header component) */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-22);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--paragraph-p1-size);
+  line-height: var(--paragraph-p1-line-height);
+  color: var(--text-standard);
+}
+
+/* Factoid card accents used in frame */
+.factoid__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gradient);
+}
+

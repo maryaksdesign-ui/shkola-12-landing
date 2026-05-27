@@ -1,0 +1,683 @@
+/* Page implementation for Figma node 1:17 (Landing) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--main-white);
+  color: var(--text-standard);
+  font-family: var(--font-family-base);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page {
+  min-height: 100%;
+}
+
+.container {
+  max-width: 1328px;
+  padding: 0 56px;
+  margin: 0 auto;
+}
+
+.container--wide {
+  max-width: 1440px;
+  padding: 0 56px;
+}
+
+/* Full-bleed section wrappers: backgrounds use 20px inset from 1440 frame */
+.hero__inner.container--wide,
+.stats__inner.container--wide,
+.minigame__inner.container--wide {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* --- Header --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--main-white);
+}
+
+/* Header stays aligned to the main 56px grid (Figma) */
+
+.header {
+  height: 72px; /* Figma Header frame height */
+  padding: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.brand__mark {
+  width: 32px;
+  height: 32px;
+}
+
+.brand__name {
+  font-weight: var(--font-weight-semibold);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--main-black);
+  white-space: nowrap;
+}
+
+.nav-link {
+  font-size: var(--paragraph-p1-size);
+  line-height: var(--paragraph-p1-line-height);
+  white-space: nowrap;
+}
+
+.site-header .nav-link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 0.5px;
+  transition: background-size 0.3s;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible {
+  background-size: 100% 0.5px;
+}
+
+.header-actions {
+  display: inline-flex;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* Header stroke buttons: 12px side padding */
+.site-header .btn--stroke.btn--m {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* --- Hero --- */
+.hero {
+  /* расстояние от нижнего края Header до 1 секции */
+  padding-top: 16px;
+}
+
+.hero__inner {
+  position: relative;
+  height: 700px;
+  max-width: 1440px;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0 20px;
+  overflow: hidden;
+  border-radius: 40px;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__content {
+  position: absolute;
+  left: 56px;
+  top: 199px;
+  width: 761px;
+}
+
+.hero__title {
+  margin: 0 0 20px;
+  max-width: 761px;
+}
+
+.hero__title-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.hero__title-highlight::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 232px; /* Figma: 232 */
+  height: 54px; /* Figma: 54 */
+  border-radius: 14px;
+  background: var(--main-background-light-gray);
+  z-index: -1;
+}
+
+.hero__desc {
+  margin: 0 0 54px;
+  max-width: 535px;
+}
+
+.hero__cta {
+  width: 180px;
+}
+
+.hero__illus {
+  position: absolute;
+  /* from Figma: 23px from background right edge, 71px from background top */
+  right: 43px; /* 20 (bg inset) + 23 */
+  top: 71px;
+  width: 548px;
+  height: 552px;
+  pointer-events: none;
+}
+
+.hero__illus-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Factoids --- */
+.factoids {
+  /* расстояние от 1-го блока сверху: 100px */
+  padding: 100px 0 80px;
+}
+
+.factoids__container {
+  /* Figma node 1:48 is centered with 56px margins */
+  padding-left: 56px;
+  padding-right: 56px;
+}
+
+.factoids__title {
+  position: relative;
+  height: 116px;
+  margin: 0 auto 53px;
+  width: 435px; /* Figma title frame width */
+  max-width: none;
+  text-align: center;
+}
+
+.factoids__title-bg {
+  position: absolute;
+  left: 222px; /* Figma: bg x=669 relative to title x=447 */
+  top: 2px;
+  width: 213px;
+  height: 53px;
+  border-radius: 14px;
+  background: var(--main-background-light-gray);
+}
+
+.factoids__title-text {
+  position: relative;
+  margin: 0;
+}
+
+.factoids__grid {
+  /* Figma: 3 equal columns, total width 1328 */
+  display: grid;
+  grid-template-columns: 442.6667px 442.6667px 442.6667px;
+  column-gap: 0;
+  align-items: start;
+  width: 1328px;
+}
+
+.factoids__left,
+.factoids__right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 442.6667px;
+}
+
+.factoids__right {
+  margin-top: 105px; /* Figma: right column y=105 */
+}
+
+.factoids__photo {
+  height: 600px;
+  width: 442.6667px; /* Figma photo width */
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 1px; /* Figma: photo y=1 */
+}
+
+.factoids__photo-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.factoid-card {
+  position: relative;
+  height: 182px; /* Figma */
+  width: 442.6667px;
+  overflow: visible; /* allow bubble tail to protrude */
+}
+
+.factoid-card__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 454.931px; /* Figma bubble width */
+  height: 182px;
+  object-fit: cover;
+}
+
+.factoid-card--right .factoid-card__bg {
+  left: auto;
+  right: 0;
+  /* Figma right-card background is mirrored (see node 19:212) */
+  transform: rotate(180deg) scaleY(-1);
+  transform-origin: center;
+}
+
+.factoid-card__content {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  right: 143px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.factoid-card__content--right {
+  left: 142px;
+  right: 29px;
+}
+
+.factoid-card__title,
+.factoid-card__desc {
+  width: 100%;
+}
+
+.factoid-card__title {
+  margin: 0 0 10px; /* title → paragraph */
+}
+
+.factoid-card__desc {
+  margin: 0;
+  max-width: 310px;
+}
+
+.factoid-icon {
+  flex: 0 0 auto;
+  display: block;
+  height: 12px;
+  object-fit: contain;
+}
+
+.factoid-icon--offline {
+  width: 25.898px; /* Figma union width */
+}
+
+.factoid-icon--internship {
+  width: 38.844px; /* Figma union width */
+}
+
+.factoid-icon--peer {
+  width: 51.793px; /* Figma union width (right card 1) */
+}
+
+.factoid-icon--campus {
+  width: 64.742px; /* Figma union width (right card 2) */
+}
+
+/* --- Stats (3 block) --- */
+.stats {
+  padding: 60px 0 80px;
+}
+
+.stats__inner {
+  position: relative;
+  height: 650px;
+  max-width: 1440px;
+}
+
+.stats__bg {
+  position: absolute;
+  inset: 0 20px;
+  overflow: hidden;
+  /* Stronger TL + BR rounding as requested */
+  border-top-left-radius: 82px;
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 82px;
+  border-bottom-left-radius: 40px;
+  background: var(--main-white);
+}
+
+.stats__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stats__card {
+  position: absolute;
+  left: 144px;
+  top: 109px;
+  width: 1027px;
+  height: 469px;
+  pointer-events: none;
+}
+
+.stats__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.stats__content {
+  position: absolute;
+  left: 184px;
+  top: 159px;
+  width: 1067px;
+  height: 380px;
+}
+
+.stats__copy {
+  position: absolute;
+  left: 213px;
+  top: 0;
+  width: 545px;
+}
+
+.stats__headline {
+  margin: 0 0 20px;
+}
+
+.stats__desc {
+  margin: 0 0 44px;
+  max-width: 545px;
+  color: var(--text-standard);
+}
+
+.stats__btn {
+  width: 180px;
+  background: var(--main-white);
+  border: 0;
+}
+
+.stats__kpi-number {
+  line-height: 1.2;
+}
+
+.stats__kpi {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats__kpi--right {
+  left: 794px; /* Figma: 958 - 164 */
+  top: 108px; /* keep existing y */
+  width: 153px;
+}
+
+.stats__kpi--left {
+  left: 0;
+  bottom: 0;
+  width: 141px;
+}
+
+.stats__kpi-number {
+  margin: 0;
+}
+
+.stats__kpi-label {
+  margin: 0;
+  color: var(--text-standard);
+}
+
+/* --- Mini-game --- */
+.minigame {
+  padding: 40px 0 60px;
+}
+
+.minigame__inner {
+  position: relative;
+  margin: 0 auto; /* keep centered like other blocks */
+  height: 650px;
+}
+
+.minigame__bg {
+  position: absolute;
+  inset: 0 20px; /* align like first block */
+  border-radius: 40px;
+  background: var(--main-background-light-green);
+  overflow: hidden;
+}
+
+.minigame__pattern {
+  position: absolute;
+  right: 56px;
+  top: 131px;
+  width: 534px;
+  height: 387px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.minigame__pattern img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.minigame__content {
+  position: absolute;
+  left: 56px;
+  top: 104px;
+  width: 741px;
+  z-index: 1;
+}
+
+.minigame__eyebrow {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+}
+
+.minigame__title {
+  margin: 0 0 20px;
+  max-width: 741px;
+}
+
+.minigame__title-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.minigame__title-highlight::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 54px; /* matches other section highlight height */
+  width: calc(100% + 20px);
+  border-radius: 14px;
+  background: var(--main-background-light-gray);
+  z-index: -1;
+}
+
+.minigame__desc {
+  margin: 0 0 54px;
+  max-width: 532px;
+  color: var(--text-secondary);
+}
+
+.minigame__cta {
+  width: 180px;
+}
+
+/* --- Footer --- */
+.site-footer {
+  padding: 72px 0;
+}
+
+.footer {
+  position: relative;
+  height: 198px; /* Figma node 1:125 */
+}
+
+.footer__brand {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.footer__nav,
+.footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: absolute;
+  top: 0;
+}
+
+.footer__nav {
+  left: 453px; /* Figma x */
+  width: 121px; /* Figma width */
+}
+
+.footer__legal {
+  left: 793px; /* Figma x */
+  width: 308px; /* Figma width */
+}
+
+/* --- Responsive adjustments (keeps layout close, but usable) --- */
+@media (max-width: 1100px) {
+  .header__nav {
+    display: none;
+  }
+
+  .hero__content {
+    position: relative;
+    left: 0;
+    top: 0;
+    padding: 64px 0 0;
+    width: auto;
+  }
+
+  .hero__inner {
+    height: auto;
+    padding: 0 0 40px;
+  }
+
+  .hero__bg {
+    position: relative;
+    inset: auto;
+    height: 520px;
+    margin: 0 20px;
+  }
+
+  .hero__illus {
+    display: none;
+  }
+
+  .factoids__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .factoids__col,
+  .factoids__photo {
+    width: auto;
+  }
+
+  .factoids__col--right {
+    margin-top: 0;
+  }
+
+  .factoids__photo {
+    height: 360px;
+    order: -1;
+  }
+
+  .stats__inner {
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .stats__bg,
+  .stats__card {
+    display: none;
+  }
+
+  .stats__content {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+    height: auto;
+    padding: 0 20px;
+  }
+
+  .stats__copy,
+  .stats__kpi {
+    position: relative;
+    left: 0;
+    right: auto;
+    top: 0;
+    bottom: auto;
+    width: auto;
+  }
+
+  .minigame__inner {
+    margin: 0;
+    border-radius: 0;
+    height: auto;
+    padding: 48px 20px;
+  }
+
+  .minigame__pattern {
+    display: none;
+  }
+
+  .minigame__content {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer__cta {
+    justify-self: start;
+  }
+}
+
